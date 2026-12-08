@@ -1,14 +1,19 @@
 Pod::Spec.new do |spec|
-  spec.name         = "Torus-fetchNodeDetails"
-  spec.version      = "8.0.1"
-  spec.ios.deployment_target = '13.0'
-  spec.summary      = "Fetches the node details from torus nodelist smart contract"
-  spec.homepage     = "https://github.com/torusresearch/fetch-node-details-swift"
-  spec.license      = { :type => 'BSD', :file => 'License.md' }
-  spec.swift_version   = "5.3"
-  spec.author       = { "Torus Labs" => "hello@tor.us" }
-  spec.source       = { :git => "https://github.com/torusresearch/fetch-node-details-swift.git", :tag => spec.version }
-  spec.source_files = "Sources/**/*.{swift,json}"
-  spec.module_name = "FetchNodeDetails"
-  spec.dependency 'BigInt', '~> 5.2.0'
+  spec.name                  = "Torus-fetchNodeDetails"
+  spec.version               = "9.0.2"
+  spec.ios.deployment_target = "14.0"
+  spec.osx.deployment_target = "10.15"
+  spec.summary               = "Fetches Web3Auth / Torus node details for SSS, RSS, and TSS endpoints"
+  spec.homepage              = "https://github.com/MetaMask/fetch-node-details-swift"
+  spec.license               = { :type => "BSD", :file => "License.md" }
+  spec.swift_version         = "5.9"
+  spec.author                = { "MetaMask" => "hello@web3auth.io" }
+  spec.source                = {
+    :git => "https://github.com/MetaMask/fetch-node-details-swift.git",
+    :tag => spec.version.to_s
+  }
+  spec.source_files          = "Sources/**/*.{swift,json}"
+  spec.module_name           = "FetchNodeDetails"
+  # Align with Package.swift (from: "5.3.0"). BigInt 6.x is a major bump — leave for a follow-up.
+  spec.dependency "BigInt", "~> 5.3.0"
 end

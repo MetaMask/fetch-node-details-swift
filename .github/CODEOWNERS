@@ -1,0 +1,4 @@
+# Default owners for fetch-node-details-swift
+# Note: @MetaMask/embedded-wallets does not exist in the MetaMask org.
+# Using the Web3Auth platform team that owns Embedded Wallets native SDKs.
+* @MetaMask/web3auth-platform
