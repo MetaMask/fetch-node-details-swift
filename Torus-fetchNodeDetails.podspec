@@ -1,6 +1,6 @@
 Pod::Spec.new do |spec|
   spec.name                  = "Torus-fetchNodeDetails"
-  spec.version               = "9.0.1"
+  spec.version               = "9.0.2"
   spec.ios.deployment_target = "14.0"
   spec.osx.deployment_target = "10.15"
   spec.summary               = "Fetches Web3Auth / Torus node details for SSS, RSS, and TSS endpoints"
