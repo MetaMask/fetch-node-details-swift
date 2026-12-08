@@ -35,5 +35,5 @@ let package = Package(
             dependencies: ["FetchNodeDetails"]
         ),
     ],
-    swiftLanguageModes: [.v5]
+    swiftLanguageVersions: [.v5]
 )
