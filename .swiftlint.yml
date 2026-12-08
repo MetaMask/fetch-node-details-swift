@@ -1,0 +1,62 @@
+# Pragmatic SwiftLint baseline for EMBED-1819.
+# Goal: run a linter in CI without a drive-by reformat of legacy style.
+# Tighten these rules in a follow-up formatting PR.
+
+included:
+  - Sources
+  - Tests
+
+excluded:
+  - .build
+  - .swiftpm
+
+# Keep only a small set of high-signal opt-in rules that pass today.
+opt_in_rules:
+  - empty_count
+
+disabled_rules:
+  # Legacy style — defer to a dedicated formatting PR
+  - trailing_whitespace
+  - trailing_comma
+  - trailing_semicolon
+  - trailing_newline
+  - colon
+  - comma
+  - opening_brace
+  - closing_brace
+  - statement_position
+  - control_statement
+  - switch_case_alignment
+  - vertical_whitespace
+  - vertical_parameter_alignment
+  - comment_spacing
+  - syntactic_sugar
+  - empty_enum_arguments
+  - implicit_optional_initialization
+  - redundant_void_return
+  - unused_optional_binding
+  - multiple_closures_with_trailing_closure
+  - todo
+  - type_name
+  - identifier_name
+  - nesting
+  - function_body_length
+  - type_body_length
+  - file_length
+  - cyclomatic_complexity
+  - large_tuple
+  - force_try
+  - force_cast
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - line_length
+  - shorthand_operator
+  - for_where
+  - empty_parentheses_with_trailing_closure
+  - mark
+  - blanket_disable_command
+  - redundant_string_enum_value
+  - return_arrow_whitespace
+  - function_name_whitespace
+
+reporter: "xcode"
