@@ -1,6 +1,5 @@
-name: Unit Test
+name: CI
 
-# Run unit tests on every push or pull request, to main or develop
 on:
   push:
     branches:
@@ -10,19 +9,46 @@ on:
     branches:
       - master
       - develop
+  workflow_dispatch:
 
-# Checkout the code, and run mxcl's xcodebuild action to run the unit tests
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
-    runs-on: macOS-latest
-    strategy:
-      matrix:
-        platform:
-          - iOS
+  lint:
+    name: SwiftLint
+    runs-on: macos-15
     steps:
-      - uses: actions/checkout@v2.3.4
-      - uses: mxcl/xcodebuild@v1
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install SwiftLint
+        run: brew install swiftlint
+
+      - name: Lint
+        run: swiftlint lint --strict --config .swiftlint.yml
+
+  test:
+    name: Build and Test
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          platform: ${{ matrix.platform }}
-          action: test
-          code-coverage: true
+          xcode-version: "16.4"
+
+      - name: Resolve packages
+        run: swift package resolve
+
+      - name: Build
+        run: swift build
+
+      - name: Test
+        run: swift test --enable-code-coverage
